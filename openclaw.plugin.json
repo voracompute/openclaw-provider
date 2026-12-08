@@ -1,0 +1,119 @@
+{
+  "id": "vora",
+  "name": "Vora Compute",
+  "categories": [
+    "models"
+  ],
+  "description": "Adds Vora Compute flat-rate EU open-weight model provider support to OpenClaw",
+  "activation": {
+    "onStartup": false
+  },
+  "providers": [
+    "vora"
+  ],
+  "providerEndpoints": [
+    {
+      "endpointClass": "vora-native",
+      "hosts": [
+        "api.voracompute.com"
+      ]
+    }
+  ],
+  "setup": {
+    "providers": [
+      {
+        "id": "vora",
+        "envVars": [
+          "VORA_API_KEY"
+        ]
+      }
+    ]
+  },
+  "providerAuthChoices": [
+    {
+      "provider": "vora",
+      "method": "api-key",
+      "choiceId": "vora-api-key",
+      "appGuidedSecret": true,
+      "choiceLabel": "Vora Compute API key",
+      "choiceHint": "Flat-rate EU inference (Qwen4 35B-A3B, 1M context)",
+      "groupId": "vora",
+      "groupLabel": "Vora Compute",
+      "groupHint": "API key",
+      "optionKey": "voraApiKey",
+      "cliFlag": "--vora-api-key",
+      "cliOption": "--vora-api-key <key>",
+      "cliDescription": "Vora Compute API key"
+    }
+  ],
+  "modelCatalog": {
+    "discovery": {
+      "vora": "refreshable"
+    },
+    "providers": {
+      "vora": {
+        "baseUrl": "https://api.voracompute.com/v1",
+        "api": "openai-completions",
+        "defaultModel": "qwen4-35b-a3b",
+        "models": [
+          {
+            "id": "qwen4-35b-a3b",
+            "name": "Qwen4 35B-A3B",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 32768,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsStore": false,
+              "supportsDeveloperRole": true,
+              "supportsReasoningEffort": true,
+              "supportsUsageInStreaming": true,
+              "supportsStrictMode": false,
+              "supportsPromptCacheKey": false,
+              "supportsLongCacheRetention": false,
+              "maxTokensField": "max_tokens",
+              "thinkingFormat": "openai",
+              "supportedReasoningEfforts": [
+                "none",
+                "low",
+                "medium",
+                "high"
+              ],
+              "reasoningEffortMap": {
+                "off": "none",
+                "none": "none",
+                "minimal": "low",
+                "low": "low",
+                "medium": "medium",
+                "high": "high",
+                "xhigh": "high",
+                "max": "high"
+              },
+              "thinkingLevels": [
+                "off",
+                "low",
+                "medium",
+                "high"
+              ],
+              "defaultThinkingLevel": "medium"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "@voracompute/openclaw-provider",
+  "version": "1.0.0",
+  "description": "OpenClaw model provider plugin for Vora Compute — flat-rate open-weight EU inference (Qwen4 35B-A3B, 1M context, zero API retention).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "assets",
+    "openclaw.plugin.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "openclaw-provider",
+    "clawhub",
+    "vora",
+    "vora-compute",
+    "qwen4",
+    "llm",
+    "provider",
+    "openai-compatible",
+    "eu-ai"
+  ],
+  "homepage": "https://voracompute.com/inference",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/voracompute/openclaw-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/voracompute/openclaw-provider/issues"
+  },
+  "author": {
+    "name": "Vora Compute ApS",
+    "url": "https://voracompute.com"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.10.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test test/index.test.ts"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "install": {
+      "clawhubSpec": "clawhub:@voracompute/openclaw-provider",
+      "npmSpec": "@voracompute/openclaw-provider",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.10.5"
+    },
+    "compat": {
+      "pluginApi": ">=2026.10.5",
+      "minGatewayVersion": "2026.10.5"
+    },
+    "build": {
+      "openclawVersion": "2026.12.5",
+      "pluginSdkVersion": "2026.12.5"
+    }
+  }
+}
